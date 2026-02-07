@@ -23,6 +23,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Build images
+        run: docker compose build --pull
+
       - name: Start services
         run: docker compose up -d --wait --no-build
 
